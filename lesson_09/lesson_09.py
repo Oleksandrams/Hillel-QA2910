@@ -247,3 +247,30 @@ class Person:
 
 person01 = Person("Maria", 25)
 print(person01)
+
+# Homework - simplified:
+
+class Rhombus:
+    def __init__(self, a, angle_a):
+        self.a = a
+        self.angle_a = angle_a
+        self.angle_b = None
+
+    def __setattr__(self, name, value):
+        if name == "angle_a":
+            super().__setattr__("angle_b", 180 - value)
+        super().__setattr__(name, value)
+
+    def __str__(self):
+        return (
+            f"Rhombus(a={self.a}, "
+            f"angle_a={self.angle_a}, "
+            f"angle_b={self.angle_b})"
+        )
+
+romb_01 = Rhombus(10, 60)
+print(romb_01)
+
+romb_01.a = 25
+romb_01.angle_a = 70
+print(romb_01)
