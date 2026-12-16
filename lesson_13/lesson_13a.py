@@ -1,0 +1,27 @@
+import logging
+
+# Налаштування конфігурації логування. У цьому прикладі логи будуть зберігатися в файлі "example.log"
+logging.basicConfig(
+    filename='example.log',
+    level=logging.DEBUG,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+
+# Логування подій різного рівня (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+logging.debug('Це повідомлення рівня DEBUG')
+logging.info('Це повідомлення рівня INFO')
+logging.warning('Це повідомлення рівня WARNING')
+logging.error('Це повідомлення рівня ERROR')
+logging.critical('Це повідомлення рівня CRITICAL')
+
+
+# Можливості форматування логеру:
+"""
+%(asctime)s: Додає час логування у форматі "рік-місяць-день година:хвилина:секунда,мілісекунда".
+%(levelname)s: Додає рівень логування (наприклад, DEBUG, INFO, WARNING, ERROR, CRITICAL).
+%(message)s: Додає текстове повідомлення логу.
+%(filename)s: Додає ім'я файлу, з якого було викликано логування.
+%(funcName)s: Додає ім'я функції, з якої було викликано логування.
+%(lineno)d: Додає номер рядка у файлі, з якого було викликано логування.
+%(name)s: Додає ім'я логера.
+"""
